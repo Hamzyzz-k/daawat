@@ -8,8 +8,9 @@ async function login(formData: FormData) {
   "use server";
   const u = String(formData.get("username") ?? "");
   const p = String(formData.get("password") ?? "");
-  if (!checkCredentials(u, p)) redirect("/login?error=1");
-  await startSession();
+  const account = checkCredentials(u, p);
+  if (!account) redirect("/login?error=1");
+  await startSession(account);
   redirect("/dashboard");
 }
 
