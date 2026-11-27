@@ -1,117 +1,156 @@
 import Link from "next/link";
-import { CountUp, HeroDemo, Mandala, RevealOnScroll } from "@/components/Motion";
+import "./landing.css";
+import { CountdownFigure, GuestTry, LandingAir } from "@/components/Landing";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-const DISHES = [
-  "Hyderabadi dum biryani", "Paneer tikka", "Chicken 65", "Mirchi ka salan", "Haleem", "Qubani ka meetha",
-  "Double ka meetha", "Live chaat counter", "Mutton seekh kebab", "Dal makhani", "Gulab jamun", "Kesar phirni",
+const TOOLS: [string, string][] = [
+  ["create_quote", "Saves a new quote with every dish and service"],
+  ["list_quotes", "Finds quotes by client, venue or status"],
+  ["get_quote", "Reads the latest version, with your edits"],
+  ["update_quote", "Changes guests, date, discount or terms"],
+  ["add_items", "Adds dishes or services"],
+  ["update_item", "Changes one line"],
+  ["remove_item", "Takes one line out"],
 ];
+
+const Check = () => (
+  <svg viewBox="0 0 16 16" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+);
 
 export default function Home() {
   return (
-    <>
-      <RevealOnScroll />
-      <header className="topbar">
-        <div className="wrap">
-          <Link href="/" className="logo">Daawat<span>.</span></Link>
-          <nav className="nav">
-            <a href="#connect" className="btn ghost">Connect Claude</a>
-            <Link href="/dashboard" className="btn primary">Open dashboard</Link>
+    <div className="ld">
+      <LandingAir />
+
+      <header className="ld-nav">
+        <div className="container">
+          <Link href="/" className="ld-word" aria-label="Daawat home">Daawat<b>.</b></Link>
+          <nav className="ld-nav-links" aria-label="Main">
+            <a href="#how" className="ld-hide-sm">How it works</a>
+            <a href="#tools" className="ld-hide-sm">For Claude</a>
+            <Link href="/login" className="ld-btn sm">Log in</Link>
           </nav>
         </div>
       </header>
 
-      <main className="wrap" style={{ position: "relative" }}>
-        <div className="blob" style={{ width: 420, height: 420, background: "rgba(184,19,47,.35)", top: 40, right: -120 }} />
-        <div className="blob" style={{ width: 360, height: 360, background: "rgba(214,168,76,.18)", top: 380, left: -160, animationDelay: "-6s" }} />
-        <Mandala size={640} style={{ top: -120, right: -260 }} />
-
-        <section className="hero">
-          <div>
-            <p className="eyebrow rise">For caterers</p>
-            <h1 className="rise" style={{ ["--d" as string]: 120 }}>
-              Quote a 300-guest wedding in <span className="shimmer">two minutes</span>, not two hours<span className="red">.</span>
-            </h1>
-            <p className="lede rise" style={{ ["--d" as string]: 260 }}>
-              Tell your Claude about the event. It plans the menu and pricing and sends it to Daawat.
-              Daawat does the maths and GST, lets you tweak it, and gives your client a link to accept it.
-            </p>
-            <div className="row rise" style={{ marginTop: 28, ["--d" as string]: 400 }}>
-              <a href="#connect" className="btn primary lg">Connect to Claude</a>
-              <Link href="/dashboard" className="btn gold-btn lg">See quotes →</Link>
-            </div>
-          </div>
-          <div className="demo rise" style={{ ["--d" as string]: 500 }}>
-            <HeroDemo />
-          </div>
-        </section>
-      </main>
-
-      <div className="marquee" aria-hidden>
-        <div className="marquee-track">
-          {[...DISHES, ...DISHES].map((d, i) => <span key={i}>{d}</span>)}
-        </div>
-      </div>
-
-      <main className="wrap">
-        <div className="section-title" data-reveal>
-          <p className="eyebrow">How it works</p>
-          <h2>From a chat to a <span className="shimmer">signed booking</span></h2>
-        </div>
-        <section className="grid3">
-          {[
-            ["01", "Ask Claude", "“Wedding reception for the Khan family, 300 guests, Hyderabadi menu, around ₹900 a plate.”"],
-            ["02", "Check it in Daawat", "The quote lands here with every dish, total and GST. Change prices, guests or dishes. Totals update live."],
-            ["03", "Client accepts", "Send the link on WhatsApp. The client sees a clean proposal and taps Accept. You see it instantly."],
-          ].map(([n, t, d], i) => (
-            <div className="card step" key={n} data-reveal style={{ ["--d" as string]: i * 140 }}>
-              <div className="step-n">{n}</div>
-              <h3>{t}</h3>
-              <p className="muted" style={{ margin: 0 }}>{d}</p>
-            </div>
-          ))}
-        </section>
-
-        <section className="stats" data-reveal>
-          <div className="stat"><div className="num">₹0</div><div className="lbl">AI bill for Daawat. Your Claude does the thinking</div></div>
-          <div className="stat"><div className="num"><CountUp value={7} /></div><div className="lbl">MCP tools Claude can use</div></div>
-          <div className="stat"><div className="num"><CountUp value={5} />s</div><div className="lbl">Live sync between Claude, you and your client</div></div>
-          <div className="stat"><div className="num"><CountUp value={3} /></div><div className="lbl">Pricing units: per plate, per unit, flat</div></div>
-        </section>
-
-        <section id="connect" className="card stack connect" style={{ marginBottom: 72, padding: 28 }} data-reveal>
-          <p className="eyebrow" style={{ marginBottom: 0 }}>Two-minute setup</p>
-          <h2 style={{ fontSize: "2rem" }}>Connect Daawat to your Claude</h2>
-          <ol className="stack" style={{ paddingLeft: 20 }}>
-            <li>
-              In Claude, open <b>Settings → Connectors</b> and choose <b>Add custom connector</b>.
-            </li>
-            <li>
-              Name it <b className="gold">Daawat</b> and paste your private connector URL. You’ll find it in your dashboard under{" "}
-              <b>Connect Claude</b>.
-              <div className="row" style={{ marginTop: 10 }}>
-                <Link href="/dashboard/connect" className="btn gold-btn">Get my connector URL →</Link>
+      <main>
+        <section className="ld-hero">
+          <div className="container">
+            <div>
+              <CountdownFigure />
+              <h1 className="ld-rise" style={{ ["--d" as string]: 200 }}>For a 300-guest wedding quote.</h1>
+              <p className="lead ld-rise" style={{ ["--d" as string]: 320 }}>
+                Your Claude plans the menu; Daawat prices it and gets it accepted.
+              </p>
+              <div className="ld-actions ld-rise" style={{ ["--d" as string]: 440 }}>
+                <Link href="/dashboard/connect" className="ld-btn">Connect your Claude</Link>
+                <Link href="/dashboard" className="ld-link">Open the dashboard</Link>
               </div>
-            </li>
-            <li>In a new chat, make sure Daawat is switched on in the tools menu, then try:</li>
-          </ol>
-          <div className="prompt">
-            Make a Daawat quote for the Khan family’s wedding reception on 20 December at Palace Grounds, Bengaluru.
-            300 guests, Hyderabadi menu with 2 veg and 2 non-veg starters, biryani, 2 desserts and a live chaat counter. Around ₹900 a plate.
+              <p className="ld-terms ld-rise" style={{ ["--d" as string]: 520 }}>Runs on your own Claude plan. No AI keys inside Daawat.</p>
+            </div>
+
+            <figure className="ld-hang" style={{ margin: 0 }}>
+              <div className="ld-strips" aria-hidden>
+                <div className="ld-strip"><span><i>No. 1</i>Starters</span></div>
+                <div className="ld-strip"><span><i>No. 2</i>Main course</span></div>
+                <div className="ld-strip"><span><i>No. 3</i>Desserts</span></div>
+                <div className="ld-strip"><span><i>No. 4</i>Live counters</span></div>
+                <span className="ld-rivet" />
+              </div>
+              <div className="ld-mat">
+                <img src="/landing/proposal.jpg" width={960} height={1200} alt="A Daawat proposal for the Khan family's wedding reception: starters, biryani and desserts priced for 350 guests." />
+                <figcaption className="ld-edition"><span className="num">350 guests</span><span>Khan family, Palace Grounds</span></figcaption>
+              </div>
+            </figure>
           </div>
-          <p className="muted small">
-            Claude does the menu planning on your own Claude plan. Daawat has no AI inside. It stores, calculates, edits and shares.
-          </p>
+        </section>
+
+        <section id="how" className="ld-section">
+          <div className="container">
+            <div className="ld-head">
+              <h2>How a quote moves</h2>
+              <p>One message in Claude. A priced proposal in Daawat. A yes from the family on WhatsApp.</p>
+            </div>
+            <div className="ld-rows">
+              <div className="ld-row">
+                <span className="ld-n num">1</span>
+                <div><h3>You ask Claude</h3><p>Describe the event the way you would to your head cook.</p></div>
+                <div className="ld-panel">
+                  <p className="ld-say">Khan family reception, 20 December, 300 guests, Hyderabadi menu, around ₹900 a plate.</p>
+                  <span className="ld-tool"><Check />daawat create_quote</span>
+                </div>
+              </div>
+              <div className="ld-row">
+                <span className="ld-n num">2</span>
+                <div><h3>Daawat does the maths</h3><p>Change the guest count and every per-plate dish, the GST and the total follow.</p></div>
+                <div className="ld-panel"><GuestTry /></div>
+              </div>
+              <div className="ld-row">
+                <span className="ld-n num">3</span>
+                <div><h3>The family says yes</h3><p>They open your link on their phone and accept. You see it in seconds.</p></div>
+                <div className="ld-panel bare">
+                  <div className="ld-card">
+                    <strong>Sultan&apos;s Caterers</strong>
+                    <p>Wedding reception for the Khan family</p>
+                    <span className="ld-accepted"><Check />Accepted by Imran Khan</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tools" className="ld-section">
+          <div className="container ld-split">
+            <div>
+              <h2>Seven tools your Claude can call</h2>
+              <p>Daawat connects over MCP with a private link from your dashboard. Your Claude does the thinking; Daawat keeps the record.</p>
+              <Link href="/dashboard/connect" className="ld-btn">Get your connector link</Link>
+            </div>
+            <table className="ld-table">
+              <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+              <tbody>
+                {TOOLS.map(([name, does]) => (
+                  <tr key={name}><td><code>{name}</code></td><td>{does}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="ld-section ld-statement">
+          <div className="container">
+            <p className="big">Claude plans the menu. Daawat keeps the record.</p>
+            <p className="wall ld-dropcap">
+              A chat can write a beautiful menu, but it ends there. It cannot send the family a link, re-price
+              everything when 300 guests become 350, or tell you who said yes and when. Daawat does all three,
+              with no AI of its own: the thinking stays on your Claude plan.
+            </p>
+          </div>
+        </section>
+
+        <section className="ld-section ld-close">
+          <div className="container">
+            <h2>Your next quote starts with one message.</h2>
+            <Link href="/dashboard/connect" className="ld-btn">Connect your Claude</Link>
+          </div>
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap row between">
-          <span><span className="logo" style={{ fontSize: "1.1rem" }}>Daawat<span>.</span></span> &nbsp;Catering quotes, planned by your Claude.</span>
-          <span>Made in Bengaluru</span>
+      <footer className="ld-foot">
+        <div className="container">
+          <div>
+            <p className="ld-letter">Made for Sultan&apos;s Caterers in Bengaluru, and every kitchen that still quotes on paper.</p>
+            <p className="ld-sign">Hamzah, November 2026</p>
+          </div>
+          <nav aria-label="Footer">
+            <Link href="/login" className="ld-link">Log in</Link>
+            <Link href="/dashboard/connect" className="ld-link">Connect Claude</Link>
+            <a href="https://github.com/Hamzyzz-k/daawat" className="ld-link">Source on GitHub</a>
+          </nav>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

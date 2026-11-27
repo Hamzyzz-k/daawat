@@ -12,7 +12,7 @@ export default function TopBar() {
   return (
     <header className="topbar no-print">
       <div className="wrap">
-        <Link href="/dashboard" className="logo">Daawat<span>.</span></Link>
+        <Link href="/" className="logo" aria-label="Daawat home">Daawat<span>.</span></Link>
         <nav className="nav">
           <Link href="/dashboard" className="btn ghost">Quotes</Link>
           <Link href="/dashboard/connect" className="btn ghost">Connect Claude</Link>

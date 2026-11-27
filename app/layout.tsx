@@ -3,7 +3,7 @@ import { Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--f-sans", display: "swap" });
-const serif = Playfair_Display({ subsets: ["latin"], variable: "--f-serif", weight: ["600", "700", "800"], display: "swap" });
+const serif = Playfair_Display({ subsets: ["latin"], variable: "--f-serif", weight: ["400", "500", "600", "700", "800"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Daawat — catering quotes from your Claude",

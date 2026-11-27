@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import "../landing.css";
 import { checkCredentials, isLoggedIn, startSession } from "@/lib/auth";
-import { Mandala } from "@/components/Motion";
+import { LandingAir } from "@/components/Landing";
 
 async function login(formData: FormData) {
   "use server";
@@ -12,32 +13,53 @@ async function login(formData: FormData) {
   redirect("/dashboard");
 }
 
+/** The Daawat mark: a serving cloche drawn in gold, steam rising, the wordmark set letter by letter. */
+function AnimatedMark() {
+  return (
+    <Link href="/" className="ld-mark" aria-label="Daawat home">
+      <svg viewBox="0 0 120 92" aria-hidden>
+        <path className="steam" d="M48 18c-4-5 4-8 0-13" />
+        <path className="steam" d="M60 16c-4-5 4-8 0-13" />
+        <path className="steam" d="M72 18c-4-5 4-8 0-13" />
+        <path className="knob" d="M55 30a5 5 0 0 1 10 0" />
+        <path className="dome" d="M16 72a44 42 0 0 1 88 0" />
+        <path className="shine" d="M32 58a30 30 0 0 1 14-16" />
+        <path className="base" d="M8 72h104M22 80h76" />
+      </svg>
+      <span className="ld-word" aria-hidden>
+        {"Daawat".split("").map((c, i) => <span key={i} style={{ ["--i" as string]: i }}>{c}</span>)}
+        <b>.</b>
+      </span>
+      <span className="tag">Catering quotes, planned by your Claude</span>
+    </Link>
+  );
+}
+
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   if (await isLoggedIn()) redirect("/dashboard");
   const { error } = await searchParams;
   return (
-    <main className="login-wrap">
-      <Mandala size={720} style={{ left: "50%", top: "50%", marginLeft: -360, marginTop: -360 }} />
-      <div className="blob" style={{ width: 380, height: 380, background: "rgba(184,19,47,.3)", top: "10%", left: "8%" }} />
-      <div className="login-card-wrap rise" style={{ width: "100%", maxWidth: 400 }}>
-        <div style={{ textAlign: "center", marginBottom: 18 }}>
-          <Link href="/" className="logo" style={{ fontSize: "2.2rem" }}>Daawat<span>.</span></Link>
-          <p className="muted small" style={{ margin: "4px 0 0" }}>Catering quotes, planned by your Claude</p>
+    <div className="ld">
+      <LandingAir />
+      <main className="ld-login">
+        <div className="ld-login-inner">
+          <AnimatedMark />
+          <form action={login} className="ld-card ld-form ld-rise" style={{ ["--d" as string]: 1500 }}>
+            <h1>Caterer login</h1>
+            {error && <p className="ld-error" role="alert">That username and password don’t match.</p>}
+            <div className="ld-field">
+              <label htmlFor="username">Username</label>
+              <input id="username" name="username" autoComplete="username" required />
+            </div>
+            <div className="ld-field">
+              <label htmlFor="password">Password</label>
+              <input id="password" name="password" type="password" autoComplete="current-password" required />
+            </div>
+            <button className="ld-btn" type="submit">Log in</button>
+          </form>
+          <Link href="/" className="ld-back ld-link">Back to the home page</Link>
         </div>
-        <form action={login} className="card stack login-card">
-          <h2>Caterer login</h2>
-          {error && <div className="banner bad small">Wrong username or password.</div>}
-          <div>
-            <label htmlFor="username">Username</label>
-            <input id="username" name="username" autoComplete="username" required />
-          </div>
-          <div>
-            <label htmlFor="password">Password</label>
-            <input id="password" name="password" type="password" autoComplete="current-password" required />
-          </div>
-          <button className="btn primary lg" type="submit" style={{ width: "100%" }}>Log in</button>
-        </form>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
