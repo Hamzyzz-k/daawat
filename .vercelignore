@@ -1,0 +1,8 @@
+HANDOFF.md
+CLAUDE.md
+.claude
+.env
+.env.local
+.submission.txt
+node_modules
+.next
