@@ -73,7 +73,7 @@
 .ld-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .ld-btn[disabled], .ld-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 .ld-btn.sm { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
-.ld-link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-red-2); text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.ld-link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-gold); text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .ld-link:hover { color: var(--color-gold-2); text-decoration-color: var(--color-gold-2); }
 
 /* hero */
@@ -202,6 +202,14 @@
 .ld-field label { display: block; font-size: var(--text-sm); color: var(--color-card-muted); text-transform: none; letter-spacing: 0; font-weight: 400; margin: 0 0 var(--space-2xs); }
 .ld-field input { width: 100%; border: 0; border-bottom: var(--rule-hair) solid var(--color-card-edge); border-radius: 0; background: transparent; padding: var(--space-xs) 0; font: inherit; font-size: var(--text-lg); color: var(--color-card-ink); box-shadow: none; transition: border-color var(--dur-short) var(--ease-out); }
 .ld-field input:hover { border-bottom-color: var(--color-card-muted); }
+.ld-card { color-scheme: light; }
+.ld-field input { color: var(--color-red); caret-color: var(--color-red); }
+/* browser autofill paints its own grey box; keep the card colour and the crimson text */
+.ld-field input:-webkit-autofill, .ld-field input:-webkit-autofill:hover, .ld-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-red); box-shadow: inset 0 0 0 1000px var(--color-card);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+.ld-field input:autofill { box-shadow: inset 0 0 0 1000px var(--color-card); }
 .ld-field input:focus { outline: none; border-bottom-color: var(--color-red); box-shadow: 0 1px 0 0 var(--color-red); }
 .ld-field input:focus-visible { outline: none; }
 .ld-form .ld-btn { width: 100%; border-color: var(--color-card-ink); color: var(--color-card-ink); text-shadow: none; }
