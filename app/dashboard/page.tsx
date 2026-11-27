@@ -62,11 +62,11 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               <tbody>
                 {quotes.map((q, i) => (
                   <tr key={q.id} className="link row-in" style={{ ["--d" as string]: 300 + i * 60 }}>
-                    <td><Link href={`/dashboard/quotes/${q.id}`} style={{ fontWeight: 800, color: "var(--ink)" }}>{q.client_name}</Link></td>
+                    <td><Link href={`/dashboard/quotes/${q.id}`} style={{ fontWeight: 500, color: "var(--ink)" }}>{q.client_name}</Link></td>
                     <td>{q.event_type}</td>
                     <td className="muted">{q.event_date ?? "—"}</td>
                     <td className="right">{q.guests}</td>
-                    <td className="right gold" style={{ fontWeight: 800 }}>{inr(q.totals.total)}</td>
+                    <td className="right gold num" style={{ fontWeight: 500 }}>{inr(q.totals.total)}</td>
                     <td><span className={`badge ${q.status}`}>{q.status}</span></td>
                     <td>{q.created_via === "claude" ? <span className="badge claude">Claude</span> : <span className="muted small">Manual</span>}</td>
                   </tr>

@@ -13,7 +13,6 @@ export default async function ConnectPage() {
       <TopBar />
       <main className="wrap narrow stack" style={{ padding: "32px 20px 60px" }}>
         <div className="rise">
-          <p className="eyebrow" style={{ marginBottom: 8 }}>Two-minute setup</p>
           <h1>Connect Daawat to your Claude</h1>
           <p className="muted">This link is private to your business. Anyone who has it can create and edit your quotes, so don’t post it publicly.</p>
         </div>

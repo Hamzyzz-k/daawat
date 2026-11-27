@@ -244,7 +244,7 @@ function SectionRows({ section, items, guests, onChange, onRemove, onAdd }: {
           <input
             value={section}
             onChange={(e) => items.forEach((i) => onChange(i.key, { section: e.target.value }))}
-            style={{ fontWeight: 800, color: "var(--gold)", background: "transparent", border: "none", padding: 0, boxShadow: "none" }}
+            style={{ fontFamily: "var(--font-serif)", fontSize: "1.15rem", fontWeight: 500, color: "var(--gold)", background: "transparent", border: "none", padding: 0, boxShadow: "none" }}
             aria-label="Section name"
           />
         </td>
@@ -270,7 +270,7 @@ function SectionRows({ section, items, guests, onChange, onRemove, onAdd }: {
           <td style={{ width: 110, minWidth: 100 }}>
             <input type="number" min={0} value={i.price} onChange={(e) => onChange(i.key, { price: Number(e.target.value) })} aria-label="Price" />
           </td>
-          <td className="right" style={{ width: 110, fontWeight: 700, color: "var(--gold-2)" }}>{inr(lineTotal(i, guests))}</td>
+          <td className="right num" style={{ width: 110, fontWeight: 500, color: "var(--ink)" }}>{inr(lineTotal(i, guests))}</td>
           <td className="right" style={{ width: 40 }}>
             <button className="btn ghost danger" onClick={() => onRemove(i.key)} aria-label="Remove item">✕</button>
           </td>

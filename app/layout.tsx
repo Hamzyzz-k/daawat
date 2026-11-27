@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Playfair_Display } from "next/font/google";
+import "./tokens.css";
 import "./globals.css";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--f-sans", display: "swap" });
