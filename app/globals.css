@@ -131,6 +131,9 @@ code, .mono { font-family: var(--font-code); font-size: .9em; }
 .stat-card .val.gold { color: var(--gold); }
 .row-in { animation: rise .5s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
 .empty { padding: 48px 24px; text-align: center; }
+.skeleton, .skeleton-card { background: var(--card); border-radius: var(--radius-pill); animation: shimmer-fade 1.2s var(--ease) infinite alternate; }
+.skeleton-card { border: 1px solid var(--line); }
+@keyframes shimmer-fade { from { opacity: .45; } to { opacity: 1; } }
 
 /* ---------- editor ---------- */
 .items td { padding: 8px 6px; }
